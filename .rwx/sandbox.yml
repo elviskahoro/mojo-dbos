@@ -35,8 +35,13 @@ tasks:
     call: ${{ run.dir }}/packages/toolchain.yml
     with:
       trunk-tool-cache: mojo-sandbox-trunk
+  # trunk.yaml's MOJO_CHECK_PACKAGES points at vendor/mojo-otel/src (the
+  # standalone pipeline layout); clone it here too so sandbox checks resolve.
+  - key: mojo-otel
+    use: code
+    run: git clone --depth 1 https://github.com/elviskahoro/mojo-otel.git packages/dbos-mojo/vendor/mojo-otel
   - key: sandbox
-    use: [code, build-tools, toolchain]
+    use: [code, build-tools, toolchain, mojo-otel]
     runner:
       cpus: 4
     run: rwx-sandbox

@@ -22,7 +22,7 @@ lint:
           value: "${workspace}"
         # mojo-otel is cloned into vendor/ by the RWX job (see .rwx/mojo-check.yml).
         - name: MOJO_CHECK_PACKAGES
-          value: "mojo_otel=${workspace}/../mojo-otel/src"
+          value: "mojo_otel=${workspace}/vendor/mojo-otel/src"
   enabled:
     - mojo-check@SYSTEM
   ignore:
