@@ -61,9 +61,10 @@ tasks:
       trunk check --upstream="$(git merge-base "${BASE_SHA}" HEAD)" --filter=mojo-check --ci < /dev/null
   - key: mojo-check-all
     use: [code, mojo-otel, toolchain]
+    # No .git here: trunk check --all does not need merge-base, and .git
+    # contents change on every commit, which would bust the cache key even
+    # for docs-only changes. The -pr task keeps .git for merge-base.
     filter:
-      - .git
-      - "!.git/index"
       - .trunk
       - "**/*.mojo"
       - .gitmodules
