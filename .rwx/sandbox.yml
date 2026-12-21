@@ -11,22 +11,22 @@ on:
 
 base:
   image: ubuntu:26.04
-  config: rwx/base 1.2.2
+  config: rwx/base 1.2.4
 
 tool-cache:
-  vault: mojo-monorepo-main
+  vault: mojo-monorepo-sandbox
 
 tasks:
   - key: code
-    call: git/clone 2.4.2
+    call: git/clone 2.5.0
     with:
       preserve-git-dir: true
-      repository: https://github.com/elviskahoro/dbos-mojo.git
+      repository: https://github.com/elviskahoro/mojo-monorepo.git
       ref: ${{ init.commit-sha }}
       github-token: ${{ github.token }}
 
   - key: build-tools
-    tool-cache: dbos-mojo-sandbox-build-tools
+    tool-cache: mojo-sandbox-build-tools
     run: |
       sudo apt-get update -qq
       sudo apt-get install -y -qq build-essential git python3-venv libsqlite3-dev
@@ -43,6 +43,7 @@ tasks:
       echo "$HOME/mojo-venv/bin" >> "$RWX_ENV/PATH"
 
   - key: trunk-install
+    tool-cache: mojo-sandbox-trunk
     run: |
       set -euo pipefail
       v="1.25.0"
