@@ -1,0 +1,59 @@
+source_roots = ["."]
+exclude = ["vendor/**", "e2e/**", "test_*.mojo", "docs/**"]
+[[modules]]
+path = "admin"
+depends_on = ["json", "db", "value"]
+[[modules]]
+path = "archive"
+depends_on = ["db", "admin", "value", "blobs", "json"]
+[[modules]]
+path = "blobs"
+depends_on = []
+[[modules]]
+path = "cli"
+depends_on = ["db", "admin"]
+[[modules]]
+path = "codec"
+depends_on = []
+[[modules]]
+path = "cron"
+depends_on = []
+[[modules]]
+path = "db"
+depends_on = ["store", "blobs", "trace", "value", "migrations"]
+[[modules]]
+path = "durable"
+depends_on = ["store", "codec"]
+[[modules]]
+path = "engine"
+depends_on = ["codec", "trace", "db", "json", "cron", "value", "admin"]
+[[modules]]
+path = "journal"
+depends_on = ["store"]
+[[modules]]
+path = "json"
+depends_on = []
+[[modules]]
+path = "migrations"
+depends_on = []
+[[modules]]
+path = "seed"
+depends_on = ["db", "value"]
+[[modules]]
+path = "serve"
+depends_on = ["db", "server"]
+[[modules]]
+path = "server"
+depends_on = ["db", "admin", "json"]
+[[modules]]
+path = "store"
+depends_on = []
+[[modules]]
+path = "trace"
+depends_on = []
+[[modules]]
+path = "tracing"
+depends_on = ["db", "trace"]
+[[modules]]
+path = "value"
+depends_on = []
