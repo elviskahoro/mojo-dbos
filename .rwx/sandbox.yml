@@ -28,6 +28,8 @@ tasks:
       sudo apt-get install -y -qq build-essential git python3-venv libsqlite3-dev
 
   - key: mojo
+    cache:
+      ttl: 1 day
     use: build-tools
     run: |
       set -euo pipefail
