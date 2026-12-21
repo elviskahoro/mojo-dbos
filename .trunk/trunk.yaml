@@ -1,6 +1,6 @@
 version: 0.1
 cli:
-  version: 1.25.0
+  version: 1.31.0
 plugins:
   sources:
     - id: mojo-check-plugin
@@ -10,6 +10,10 @@ lint:
   definitions:
     - name: mojo-check
       environment:
+        - name: MODULAR_HOME
+          value: "${env.MODULAR_HOME}"
+        - name: CONDA_PREFIX
+          value: "${env.CONDA_PREFIX}"
         # Library files with relative imports can't compile standalone; check
         # entry points only, with the package roots on the include path.
         - name: MOJO_CHECK_ENTRYPOINTS
@@ -18,7 +22,7 @@ lint:
           value: "${workspace}"
         # mojo-otel is cloned into vendor/ by the RWX job (see .rwx/mojo-check.yml).
         - name: MOJO_CHECK_PACKAGES
-          value: "mojo_otel=${workspace}/vendor/mojo-otel/src"
+          value: "mojo_otel=${workspace}/../mojo-otel/src"
   enabled:
     - mojo-check@SYSTEM
   ignore:
