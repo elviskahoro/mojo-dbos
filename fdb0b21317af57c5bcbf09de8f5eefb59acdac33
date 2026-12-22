@@ -1,0 +1,14 @@
+README.md
+  h_2de9cc37cded86 81-82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fdb0b21317af57c5bcbf09de8f5eefb59acdac33",
+  "prompts": {},
+  "humans": {
+    "h_2de9cc37cded86": {
+      "author": "elvis kahoro <github@elvis.ai>"
+    }
+  }
+}
