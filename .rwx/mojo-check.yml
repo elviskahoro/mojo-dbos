@@ -34,7 +34,11 @@ tasks:
       preserve-git-dir: true
   - key: mojo-otel
     use: code
-    run: git clone --depth 1 https://github.com/elviskahoro/mojo-otel.git vendor/mojo-otel
+    # Strip .git: its index carries stat timestamps, which poison the
+    # downstream cache key every run (docs-probe evidence in docs-rwx-caching.md).
+    run: |
+      git clone --depth 1 https://github.com/elviskahoro/mojo-otel.git vendor/mojo-otel
+      rm -rf vendor/mojo-otel/.git
   - key: toolchain
     call: ${{ run.dir }}/packages/toolchain.yml
     with:
